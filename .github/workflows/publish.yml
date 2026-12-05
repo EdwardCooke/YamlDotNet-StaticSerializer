@@ -75,10 +75,16 @@ jobs:
             -p:NuspecFile=./YamlDotNet.Analyzers.StaticGenerator.nuspec \
             -p:PackageVersion=$PACKAGE_VERSION
 
+      - name: NuGet login (OIDC → temp API key)
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: contoso-bot
+
       - name: Push
         id: push
         working-directory: packed
-        run: dotnet nuget push "*.nupkg" --skip-duplicate --api-key $NUGET_API_KEY --source https://api.nuget.org/v3/index.json
+        run: dotnet nuget push "*.nupkg" --skip-duplicate --api-key ${{steps.login.outputs.NUGET_API_KEY}} --source https://api.nuget.org/v3/index.json
         env:
           NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
 
