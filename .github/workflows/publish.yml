@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Checkout aaubry/yamldotnet
+      - name: Checkout YamlDotNet/yamldotnet
         id: yamldotnet
         uses: actions/checkout@v4
         with:
